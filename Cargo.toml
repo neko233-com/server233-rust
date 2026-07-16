@@ -1,0 +1,28 @@
+[package]
+name = "server233"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["neko233-com"]
+description = "Practical Axum server foundations: API responses, errors, tracing, CORS, and shutdown"
+license = "Apache-2.0"
+repository = "https://github.com/neko233-com/server233-rust"
+homepage = "https://github.com/neko233-com/server233-rust"
+documentation = "https://docs.rs/server233"
+readme = "README.md"
+keywords = ["server", "axum", "http", "api", "web"]
+categories = ["web-programming::http-server"]
+
+[dependencies]
+axum = "0.8"
+http = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "signal"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "request-id"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
